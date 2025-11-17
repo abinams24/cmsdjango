@@ -1,5 +1,6 @@
 from django.db import models
 from adminapp.models import Staff
+from django.contrib.auth.models import User
 
 class Patient(models.Model):
     name = models.CharField(max_length=100)
@@ -7,7 +8,14 @@ class Patient(models.Model):
     gender = models.CharField(max_length=10)
     address = models.TextField()
     phone = models.CharField(max_length=15)
-    created_by = models.ForeignKey(Staff, on_delete=models.SET_NULL, null=True)
+    # created_by = models.ForeignKey(Staff, on_delete=models.SET_NULL, null=True) changed this mode;
+    # created_by = models.ForeignKey(User, on_delete=models.CASCADE)
+    # 
+   
+    created_by = models.ForeignKey(User, on_delete=models.CASCADE)
+
+
+
 
     def __str__(self):
         return self.name
